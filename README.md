@@ -1,4 +1,3 @@
-# Tabulate
 
 A Chrome extension that finds the repeated list on a web page (products, jobs, search results, articles) and exports it as a **CSV**, with no per-site setup.
 
