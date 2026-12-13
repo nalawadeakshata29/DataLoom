@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabulate</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>Tabulate</h1>
+    <div class="header-actions">
+      <button id="redetect" class="link" hidden>Re-detect</button>
+      <button id="reset" class="link" hidden>Reset</button>
+    </div>
+  </header>
+
+  <p id="status" role="status">Open a page with a list or grid, then click <strong>Detect list</strong>.</p>
+  <div id="error" class="banner error" role="alert" hidden></div>
+  <div id="notice" class="banner warn" hidden></div>
+
+  <button id="detect" class="primary">Detect list</button>
+
+  <section id="picker" hidden>
+    <p id="picker-count" class="muted"></p>
+    <select id="candidates" aria-label="Detected lists"></select>
+  </section>
+
+  <div id="progress" hidden>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <p id="progress-text" class="muted"></p>
+  </div>
+
+  <section id="preview" hidden>
+    <p id="preview-title" class="muted"></p>
+    <div class="table-wrap"><table id="table"></table></div>
+  </section>
+
+  <footer id="export-area" hidden>
+    <label class="check">
+      <input type="checkbox" id="scroll" />
+      Load all items by scrolling (may take a minute)
+    </label>
+    <label class="row">
+      Pages to collect
+      <input type="number" id="pages" min="1" max="50" value="1" />
+    </label>
+    <button id="export" class="primary">Export CSV</button>
+    <button id="stop" class="secondary" hidden>Stop and save what I have</button>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
