@@ -491,6 +491,18 @@
 
   let cancelRequested = false; // set by the STOP message (side panel's Stop button)
 
+    // Buttons like "Load more" / "Show more results"
+  const LOAD_MORE_RE = /^\s*(load more|show more|view more|see more|more results|load more results)\s*$/i;
+
+  function findLoadMore() {
+    for (const el of document.querySelectorAll("button, a, [role='button']")) {
+      if (isDisabled(el) || !isVisible(el)) continue;
+      if (el.tagName === "A" && absUrl(el.getAttribute("href"))) continue; // real links navigate away: skip
+      if (LOAD_MORE_RE.test((el.textContent || "").trim())) return el;
+    }
+    return null;
+  }
+
   async function harvest(cand, onProgress) {
     cancelRequested = false;
     const rows = new Map();
@@ -539,8 +551,13 @@
     collect();
     let zero = 0, steps = 0;
     while (steps < CONFIG.MAX_SCROLLS && container.isConnected && !cancelRequested) {
-      scrollStep();
+           scrollStep();
       await sleep(CONFIG.SCROLL_WAIT_MS);
+      const loadMore = findLoadMore();
+      if (loadMore) {
+        loadMore.click();
+        await sleep(CONFIG.SCROLL_WAIT_MS);
+      }
       steps++;
       onProgress?.(steps, CONFIG.MAX_SCROLLS);
       zero = collect() === 0 ? zero + 1 : 0;
