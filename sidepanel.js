@@ -296,7 +296,6 @@ async function reset() {
   showError(""); showNotice("");
   $("picker").hidden = true; $("preview").hidden = true; $("export-area").hidden = true;
   $("redetect").hidden = true; $("reset").hidden = true; $("detect").hidden = false;
-  $("scroll").checked = false;
   setStatus("Open a page with a list or grid, then click <strong>Detect list</strong>.");
 }
 
@@ -324,6 +323,27 @@ chrome.runtime.onMessage.addListener((msg) => {
   const base = $("progress-text").textContent.split(" · scroll")[0];
   $("progress-text").textContent = `${base} · scroll ${msg.done}/${msg.total}`;
 });
+
+// Remember the scroll checkbox and page count between sessions
+const SETTINGS_KEY = "tabulate-settings";
+
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    if (typeof saved.scroll === "boolean") $("scroll").checked = saved.scroll;
+    if (saved.pages) $("pages").value = saved.pages;
+  } catch { /* ignore broken saved data */ }
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ scroll: $("scroll").checked, pages: $("pages").value }));
+  } catch { /* storage unavailable */ }
+}
+
+$("scroll").addEventListener("change", saveSettings);
+$("pages").addEventListener("change", saveSettings);
+loadSettings();
 
 // Remove the on-page highlight when the panel closes
 window.addEventListener("pagehide", () => {
